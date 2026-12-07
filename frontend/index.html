@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 3v18h18'/><path d='m19 9-5 5-4-4-3 3'/></svg>" />
+    <title>Retail Demand Forecaster &amp; Stockout Risk Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body class="dark-theme">
+    <div class="app-container">
+      <!-- Header / live status -->
+      <header class="app-header">
+        <div class="brand-section">
+          <div class="brand-icon" id="brand-icon"></div>
+          <div class="brand-titles">
+            <h1>Retail Demand Forecaster &amp; Stockout Risk Analyzer</h1>
+            <p>Machine-learned weekly demand forecasting and inventory coverage analysis</p>
+          </div>
+        </div>
+        <div class="header-badges">
+          <div class="header-status-badge model-badge" id="model-badge" title="Trained Ensemble (HistGradientBoosting + ExtraTrees) model active" hidden></div>
+          <div class="header-status-badge" id="status-badge">
+            <span class="status-dot warning"></span>
+            <span>Connecting...</span>
+          </div>
+          <a class="header-nav-btn" id="history-nav" href="#/history">
+            <span id="history-nav-icon"></span>
+            <span>Prediction History</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Global error banner -->
+      <div class="error-banner" id="error-banner" hidden>
+        <div class="error-banner-content">
+          <span id="error-icon"></span>
+          <span id="error-text"></span>
+        </div>
+        <button type="button" class="error-dismiss" id="error-dismiss">Dismiss</button>
+      </div>
+
+      <div id="main-view">
+        <!-- Stepper -->
+        <nav class="stepper-nav" id="stepper">
+          <div class="step-item active" data-step="1">
+            <span class="step-num">1</span>
+            <span>Select Product</span>
+          </div>
+          <span class="step-divider"></span>
+          <div class="step-item" data-step="2">
+            <span class="step-num">2</span>
+            <span>Forecast Inputs</span>
+          </div>
+          <span class="step-divider"></span>
+          <div class="step-item" data-step="3">
+            <span class="step-num">3</span>
+            <span>Results &amp; Risk Analysis</span>
+          </div>
+        </nav>
+
+        <!-- Step 1: always-visible product search panel -->
+        <section class="panel-card search-panel">
+          <div class="panel-title">
+            <span>Search &amp; Select Product</span>
+          </div>
+          <div class="search-wrapper" id="product-selector">
+            <div class="search-input-wrap">
+              <span class="search-icon-pos" id="search-icon"></span>
+              <input
+                type="text"
+                class="search-input"
+                id="product-search"
+                placeholder="Search by StockCode (e.g. 22085, 85123A) or Product Name..."
+                autocomplete="off"
+              >
+              <button type="button" class="search-clear" id="product-clear" hidden aria-label="Clear search"></button>
+            </div>
+            <div class="search-results-dropdown" id="search-dropdown" hidden></div>
+          </div>
+        </section>
+
+        <!-- Dynamic sections rendered by app.js -->
+        <div id="empty-state"></div>
+        <div id="product-hero"></div>
+        <div id="forecast-form"></div>
+        <div id="results"></div>
+      </div>
+
+      <!-- Dedicated graph layout (rendered from the current prediction in memory). -->
+      <div id="graph-view" hidden></div>
+
+      <!-- Dedicated prediction-history layout (data fetched from MySQL via FastAPI). -->
+      <div id="history-view" hidden></div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

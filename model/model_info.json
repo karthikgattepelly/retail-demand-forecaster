@@ -1,0 +1,38 @@
+{
+  "model_name": "Ensemble (HGB + ET)",
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_4",
+    "rolling_mean_4",
+    "rolling_mean_8",
+    "previous_orders",
+    "previous_customers",
+    "previous_price",
+    "month",
+    "weekofyear",
+    "is_holiday",
+    "lag_3",
+    "lag_8",
+    "rolling_mean_12",
+    "rolling_std_4",
+    "rolling_max_4",
+    "zero_weeks_last_8",
+    "trend",
+    "weeks_on_sale",
+    "holiday_last_week",
+    "shop_last_week",
+    "shop_avg_last_4",
+    "shop_change",
+    "avg_temperature_prev",
+    "total_rainfall_prev",
+    "rainy_days_prev"
+  ],
+  "predict_rule": "prediction = max(0, model.predict(features) + rolling_mean_4)",
+  "test_metrics": {
+    "MAE": 38.04485616440855,
+    "RMSE": 83.6753976956588,
+    "R2": 0.6341132575307609
+  },
+  "trained_until_week": "2011-10-03"
+}
